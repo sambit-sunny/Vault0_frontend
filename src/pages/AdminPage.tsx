@@ -156,12 +156,8 @@ const AdminPage = () => {
     <div className="page page-admin">
       <header className="top-bar admin-bar">
         <div className="logo">
-          <img
-            src="https://res.cloudinary.com/daizndtcq/image/upload/v1773239326/ChatGPT_Image_Mar_11_2026_07_56_54_PM_lb0vji.png"
-            alt="Vault0"
-            className="logo-image"
-          />
-          Admin Console
+          {/* <img src="/LandingPageLogo.png" alt="Vault0" className="logo-image" /> */}
+          <h1 className="logo-text"> Admin Console</h1>
         </div>
         <nav className="top-nav">
           <NavLink to="/dashboard">Dashboard</NavLink>
@@ -210,24 +206,26 @@ const AdminPage = () => {
                       {row.role}
                     </span>
                   </td>
-                  <td className="admin-actions">
-                    {row.role !== "admin" && (
-                      <button
-                        type="button"
-                        onClick={() => handleMakeAdmin(row.id)}
-                      >
-                        Make admin
-                      </button>
-                    )}
-                    {user?.email !== row.email && (
-                      <button
-                        type="button"
-                        className="danger"
-                        onClick={() => handleDeleteUser(row.id)}
-                      >
-                        Delete
-                      </button>
-                    )}
+                  <td>
+                    <div className="admin-actions">
+                      {row.role !== "admin" && (
+                        <button
+                          type="button"
+                          onClick={() => handleMakeAdmin(row.id)}
+                        >
+                          Make admin
+                        </button>
+                      )}
+                      {user?.email !== row.email && (
+                        <button
+                          type="button"
+                          className="danger"
+                          onClick={() => handleDeleteUser(row.id)}
+                        >
+                          Delete
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}

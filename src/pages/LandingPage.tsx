@@ -19,11 +19,8 @@ const LandingPage = () => {
     <div className="page page-landing">
       <header className="top-bar">
         <div className="logo">
-          <img
-            src="https://res.cloudinary.com/daizndtcq/image/upload/v1773239326/ChatGPT_Image_Mar_11_2026_07_56_54_PM_lb0vji.png"
-            alt="Vault0"
-            className="logo-image"
-          />
+          {/* <img src="/LandingPageLogo.png" alt="Vault0" className="logo-image" /> */}
+          <h1 className="logo-text">Vault0</h1>
         </div>
       </header>
 
