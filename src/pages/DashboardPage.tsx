@@ -1,9 +1,16 @@
-import { NavLink } from "react-router-dom";
+import { Navigate, NavLink } from "react-router-dom";
 import "./pages.css";
 import LogoutButton from "../components/LogoutButton";
 import { useIsAdmin } from "../auth/useIsAdmin";
+import { useAuth0 } from "@auth0/auth0-react";
 
 const DashboardPage = () => {
+  const { isAuthenticated } = useAuth0();
+
+  if (!isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+
   const isAdmin = useIsAdmin();
   console.log("Is admin?", isAdmin);
 
@@ -46,14 +53,6 @@ const DashboardPage = () => {
         <section className="dashboard-header">
           <h1>Dashboard</h1>
           <p>A placeholder dashboard with a navigation menu and tiles.</p>
-
-          {/* <button
-            type="button"
-            style={{ marginTop: "12px" }}
-            onClick={logAccessToken}
-          >
-            Get Access Token (Debug)
-          </button> */}
         </section>
 
         <section className="dashboard-tiles">

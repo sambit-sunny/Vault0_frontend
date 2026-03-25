@@ -3,8 +3,7 @@ import { useAuth0 } from "@auth0/auth0-react";
 import "./pages.css";
 
 const LandingPage = () => {
-  const { isAuthenticated, isLoading, loginWithRedirect, loginWithPopup } =
-    useAuth0();
+  const { isAuthenticated, isLoading, loginWithRedirect } = useAuth0();
 
   // Auth0 still initializing
   if (isLoading) {
