@@ -3,7 +3,8 @@ import { useAuth0 } from "@auth0/auth0-react";
 import "./pages.css";
 
 const LandingPage = () => {
-  const { isAuthenticated, isLoading, loginWithRedirect } = useAuth0();
+  const { isAuthenticated, isLoading, loginWithRedirect, loginWithPopup } =
+    useAuth0();
 
   // Auth0 still initializing
   if (isLoading) {
@@ -39,14 +40,7 @@ const LandingPage = () => {
             <h2>Login to Vault0</h2>
             <p className="login-subtitle">Secure login powered by Auth0.</p>
 
-            <button
-              type="button"
-              onClick={() =>
-                loginWithRedirect({
-                  appState: { returnTo: "/dashboard" },
-                })
-              }
-            >
+            <button type="button" onClick={() => loginWithRedirect()}>
               Login
             </button>
 

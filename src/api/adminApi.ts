@@ -15,6 +15,8 @@ export async function fetchUsers(token: string): Promise<AdminUser[]> {
     },
   });
 
+  console.log("Admin API frontend endpoint", API_BASE+"/users");
+  console.log("Admin API frontend token", token);
   return res.data.map((u: any) => ({
     id: u.user_id,
     email: u.email,
@@ -39,6 +41,18 @@ export async function createUser(email: string, token: string) {
 export async function makeUserAdmin(userId: string, token: string) {
   return axios.patch(
     `${API_BASE}/users/${encodeURIComponent(userId)}/role`,
+    {},
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+}
+
+export async function removeUserAdmin(userId: string, token: string) {
+  return axios.patch(
+    `${API_BASE}/users/${encodeURIComponent(userId)}/role/removeAdmin`,
     {},
     {
       headers: {

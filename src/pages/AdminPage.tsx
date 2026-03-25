@@ -10,6 +10,7 @@ import {
   makeUserAdmin,
   deleteUserById,
   type AdminUser,
+  removeUserAdmin,
 } from "../api/adminApi";
 
 const AdminPage = () => {
@@ -34,6 +35,7 @@ const AdminPage = () => {
       });
 
       const data = await fetchUsers(token);
+      console.log(data);
       setUsers(data);
     } catch (err) {
       console.error("Failed to load users:", err);
@@ -73,6 +75,24 @@ const AdminPage = () => {
       });
 
       await makeUserAdmin(id, token);
+      await loadUsers();
+    } catch (err) {
+      console.error("Failed to make user admin:", err);
+      setError("Failed to update user role.");
+    }
+  };
+
+  const handleRemoveAdmin = async (id: string) => {
+    try {
+      setError("");
+
+      const token = await getAccessTokenSilently({
+        authorizationParams: {
+          audience: "https://vault0.api",
+        },
+      });
+
+      await removeUserAdmin(id, token);
       await loadUsers();
     } catch (err) {
       console.error("Failed to make user admin:", err);
@@ -193,6 +213,7 @@ const AdminPage = () => {
             <thead>
               <tr>
                 <th>Email</th>
+                <th>Connection Source</th>
                 <th>Role</th>
                 <th>Actions</th>
               </tr>
@@ -202,29 +223,62 @@ const AdminPage = () => {
                 <tr key={row.id}>
                   <td>{row.email}</td>
                   <td>
+                    {(() => {
+                      if (row.id.includes("google")) {
+                        return <div>Google</div>;
+                      }
+                      if (row.id.includes("github")) {
+                        return <div>Github</div>;
+                      }
+                      return <div>Auth0</div>;
+                    })()}
+                  </td>
+                  <td>
                     <span className={`role-badge role-${row.role}`}>
                       {row.role}
                     </span>
                   </td>
                   <td>
                     <div className="admin-actions">
-                      {row.role !== "admin" && (
-                        <button
-                          type="button"
-                          onClick={() => handleMakeAdmin(row.id)}
-                        >
-                          Make admin
-                        </button>
-                      )}
-                      {user?.email !== row.email && (
-                        <button
-                          type="button"
-                          className="danger"
-                          onClick={() => handleDeleteUser(row.id)}
-                        >
-                          Delete
-                        </button>
-                      )}
+                      {(() => {
+                        const isSelf = user?.email === row.email;
+
+                        const canMakeAdmin = row.role !== "admin";
+                        const canRemoveAdmin = !isSelf && row.role === "admin";
+                        const canDelete = !isSelf;
+
+                        const hasActions =
+                          canMakeAdmin || canRemoveAdmin || canDelete;
+
+                        if (!hasActions) {
+                          return <div>No Actions Available</div>;
+                        }
+
+                        return (
+                          <>
+                            {canMakeAdmin && (
+                              <button onClick={() => handleMakeAdmin(row.id)}>
+                                Make admin
+                              </button>
+                            )}
+
+                            {canRemoveAdmin && (
+                              <button onClick={() => handleRemoveAdmin(row.id)}>
+                                Remove admin
+                              </button>
+                            )}
+
+                            {canDelete && (
+                              <button
+                                className="danger"
+                                onClick={() => handleDeleteUser(row.id)}
+                              >
+                                Delete
+                              </button>
+                            )}
+                          </>
+                        );
+                      })()}
                     </div>
                   </td>
                 </tr>

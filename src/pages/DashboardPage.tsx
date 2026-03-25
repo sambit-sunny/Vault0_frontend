@@ -2,25 +2,10 @@ import { NavLink } from "react-router-dom";
 import "./pages.css";
 import LogoutButton from "../components/LogoutButton";
 import { useIsAdmin } from "../auth/useIsAdmin";
-import { useAuth0 } from "@auth0/auth0-react"; // ✅ ADD
 
 const DashboardPage = () => {
   const isAdmin = useIsAdmin();
   console.log("Is admin?", isAdmin);
-
-  // // ✅ ADD (Phase 2.1)
-  // const { getAccessTokenSilently } = useAuth0();
-
-  // // ✅ ADD (Phase 2.1)
-  // const logAccessToken = async () => {
-  //   const token = await getAccessTokenSilently({
-  //     authorizationParams: {
-  //       audience: import.meta.env.VITE_AUTH0_AUDIENCE,
-  //     },
-  //   });
-
-  //   console.log("ACCESS TOKEN:", token);
-  // };
 
   const tiles = [
     {
